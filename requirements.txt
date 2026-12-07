@@ -1,0 +1,32 @@
+# Runtime dependencies, pinned to EXACT versions (requirement R9).
+# Reference = the Google Colab runtime used for training (checked 2026-11-13):
+#   Python 3.13.16, TensorFlow 2.21.0, Keras 3.13.2, NumPy 2.4.6.
+# Training (Colab) and evaluation (laptop) must install this same file.
+# Change a pin only through an ADR (see docs/adr/0001-python-and-tensorflow-pinning.md).
+
+tensorflow==2.21.0
+keras==3.13.2
+numpy==2.4.6
+
+# Dataset download from Kaggle
+kaggle==2.2.5
+
+# Configuration (step 1.3)
+pyyaml==6.0.3
+python-dotenv==1.2.4
+
+# Data analysis and plots (step 1.4), pinned to Colab's preinstalled versions (2026-11-13)
+pandas==2.2.3
+matplotlib==3.10.0
+pillow==11.3.0
+
+# Experiment journal (step 1.7): every run logs its settings and metrics locally.
+mlflow==3.18.0
+
+# Patient-grouped split (step 1.5), pinned to Colab's preinstalled version (2026-11-25).
+# The split's random draw can depend on this version: change it only with a regenerated split.
+scikit-learn==1.6.1
+
+# CLAHE (ADR-0015 addenda 2 and 3). Headless = no GUI libraries. Pinned to Colab's preinstalled OpenCV
+# (2026-12-03): two cv2 versions side by side made Colab import 4.14.0 while 5.1.0 was listed (F38).
+opencv-python-headless==4.14.0.94

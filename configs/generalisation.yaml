@@ -1,0 +1,26 @@
+extends: final_eval.yaml  # candidates, seeds, the evaluation experiment and the bootstrap settings
+# ADR-0015 (G2, later G5): generalisation to the new collection. Adds keys only.
+
+generalisation:
+  experiment: pneumonia-eval
+  target_split_file: data/target_split.csv   # G1, versioned in Git
+  min_target_dev_recall: 0.97                # E1 rule: highest threshold with target-dev recall >= this
+
+robust:                                      # G3 (E2) selection, ADR-0015
+  models: [densenet121, mobilenetv2]         # config stems of the base runs
+  variants: [aug, aug_reg, aug_reg_long]     # configs/robust/<model>_<variant>.yaml
+  seed: 42
+  min_holdout_auc: 0.99                      # guard: in-distribution quality kept
+
+g4:                                          # G4 (E3) CLAHE, ADR-0015 addendum 2: same rule as G3
+  variants: [clahe]                          # configs/robust/<model>_clahe.yaml
+  hypothesis: H13
+  hypothesis_variant: clahe
+  title: "G4 (E3): CLAHE"
+  report_name: clahe_select
+  no_winner_text: "none: no CLAHE configuration replaced its base (G5 with (A) and (B) only)"
+
+g5:                                          # G5, ADR-0015 addendum 4: target-final, once
+  served_run: densenet121.seed42             # ADR-0013; served at its target-dev threshold (B)
+  h11_min_specificity_gain: 0.10             # H11: specificity(B) - specificity(A) >= this
+  h11_min_recall: 0.95                       # H11: and recall(B) >= this

@@ -1,0 +1,6 @@
+# Step 2.2, fix for F16 (unstable validation). ONE change vs the baseline: learning-rate schedule.
+extends: ../custom_cnn.yaml
+
+training:
+  lr_schedule:
+    type: plateau   # lr x0.5 after 2 epochs without val_loss improvement (min 1e-6)

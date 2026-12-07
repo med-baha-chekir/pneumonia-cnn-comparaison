@@ -1,0 +1,13 @@
+# Custom CNN baseline (step 2.1, ADR-0008). Only values that differ from base.yaml go here.
+# BASELINE on purpose: no class weights, no augmentation, no LR schedule. Those are the measured fixes of 2.2.
+extends: base.yaml
+
+model:
+  name: custom_cnn
+  filters: [32, 64, 128, 256]  # one block per entry: (Conv3x3-BN-ReLU) x convs_per_block, then MaxPool 2x2
+  convs_per_block: 2
+  dense_units: 128
+  dropout: 0.3                 # before and after the dense layer
+
+training:
+  epochs: 30

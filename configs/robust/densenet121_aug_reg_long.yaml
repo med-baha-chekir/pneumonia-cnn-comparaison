@@ -1,0 +1,7 @@
+# ADR-0015 E2 (G3): aug_reg + a longer budget (DenseNet121 was still improving at its last epoch, F24).
+extends: densenet121_aug_reg.yaml
+
+training:
+  epochs: 15                 # stage fe (was 10)
+  fine_tune:
+    epochs: 15               # stage ft (was 10)

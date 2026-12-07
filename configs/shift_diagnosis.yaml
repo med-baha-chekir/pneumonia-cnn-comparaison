@@ -1,0 +1,16 @@
+extends: final_eval.yaml  # candidates, seeds and the evaluation experiment come from there
+# ADR-0012: diagnosis of the test-set shift (F28). Adds keys only (base.yaml unchanged). No training.
+# Used by `python -m src.diagnose_shift`.
+
+shift_diagnosis:
+  experiment: pneumonia-eval        # same experiment as the final evaluation (run type "analysis")
+  features: [bytes, megapixels, aspect, jpeg_quality, mean_grey, std_grey]
+  thumbnail: 256                    # grey levels are measured on a 256x256 copy (fast, enough for statistics)
+  domain_cv_folds: 5                # patient-grouped cross-validation of the train-vs-test domain classifier
+  false_alarm_majority: 5           # a test NORMAL image is a false alarm if >= 5 of the 9 runs flag it
+  near_duplicate_max_distance: 4    # dHash Hamming distance (out of 64 bits)
+  near_duplicate_min_corr: 0.99     # validated measure (ADR-0012 outcome): 32x32 grey-copy correlation
+  seed: 42
+  predictions:                      # ADR-0012, written before the analysis
+    p1_test_bytes_auc_below: 0.90
+    p4_cross_split_share_below: 0.01

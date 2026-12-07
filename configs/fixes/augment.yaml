@@ -1,0 +1,6 @@
+# Step 2.2, fix for overfitting / robustness. ONE change vs the baseline: data augmentation (no flips).
+extends: ../custom_cnn.yaml
+
+data:
+  augmentation:
+    enabled: true

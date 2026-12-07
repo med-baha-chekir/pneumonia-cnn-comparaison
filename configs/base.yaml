@@ -1,0 +1,69 @@
+# Base configuration shared by every model.
+# Model files (e.g. custom_cnn.yaml) start with `extends: base.yaml` and override only what differs.
+#
+# Paths use environment variables: ${NAME:-default} = value of NAME, or `default` if NAME is unset.
+# Colab and the laptop differ ONLY in these variables, never in code.
+
+project:
+  name: pneumonia-mlops  # kept as is: part of every run fingerprint (train.config_hash)
+  disclaimer: "Educational project, not a medical device."
+
+paths:
+  data_dir: ${DATA_DIR:-data}               # everything about the dataset
+  raw_dir: ${DATA_DIR:-data}/raw            # untouched Kaggle download
+  artifact_dir: ${ARTIFACT_DIR:-artifacts}  # checkpoints, plots, exported models
+  mlruns_dir: ${MLRUNS_DIR:-mlruns}         # experiment journal (MLflow, local SQLite file)
+
+tracking:  # MLflow = the experiment journal: every run writes its settings and metrics here.
+  uri: ${MLFLOW_TRACKING_URI:-local}  # local -> mlruns/mlflow.db (see it with `mlflow ui`)
+  username: student                    # only used with a remote http(s) server
+  experiment: pneumonia-cnn
+  fallback_to_local: true   # a remote server that is down -> log to paths.mlruns_dir instead
+
+seed: 42  # one seed per run; official comparisons use 3 seeds (set with --set seed=...)
+
+data:
+  kaggle_dataset: paultimothymooney/chest-xray-pneumonia  # downloaded by src.data.download
+  raw_copy: chest_xray  # the archive holds 2 identical copies + macOS junk; use this one (ADR-0003)
+  image_size: [224, 224]  # height, width (brief: start at 224x224)
+  channels: 1             # chest X-rays are grayscale
+  class_names: [NORMAL, PNEUMONIA]
+  positive_class: PNEUMONIA  # recall (R1) is measured on this class
+  resize_mode: stretch    # stretch = plain resize; pad = keep aspect ratio + black bars (F5 fix to test in 2.2)
+  augmentation:           # step 2.2; train split only. No flips: they break anatomy (heart on the left).
+    enabled: false
+    rotation_deg: 5       # random rotation in [-5, +5] degrees
+    zoom: 0.10            # random zoom in/out up to 10%
+    translate: 0.05       # random shift up to 5% of height/width
+    contrast: 0.10        # random contrast change up to 10%
+
+split:  # step 1.5, ADR-0004. Splits are by PATIENT, stratified by class, from official train+val.
+  seed: 42                  # fixed: the same split every time, on every machine
+  holdout_fraction: 0.15    # patient-grouped hold-out from the merged data (our internal test)
+  val_fraction: 0.15        # validation: threshold tuning, early stopping (of the whole pool)
+  drop_exact_duplicates: true                # finding F2: same image saved twice
+  exclude_patients_in_official_test: true    # finding F9: official test shares 170 patients with train
+  ratio_tolerance: 0.03     # leakage tests: positive share per split within +/- 3 points of the pool
+
+training:
+  batch_size: 32
+  epochs: 20
+  learning_rate: 0.001
+  optimizer: adam
+  mixed_precision: false    # float16 on GPU to save memory (OOM fix path, step 2.3)
+  deterministic_ops: false  # true = bit-exact GPU results but slower (see ADR-0002)
+  monitor: val_loss         # metric for early stopping and for choosing the best epoch
+  early_stopping_patience: 6
+  shuffle_buffer: 4096      # >= train size: a full shuffle every epoch
+  class_weight: none        # none | balanced (weights inversely proportional to class counts, F3)
+  lr_schedule:              # step 2.2
+    type: none              # none | plateau (ReduceLROnPlateau on `monitor`)
+    factor: 0.5             # new lr = lr * factor
+    patience: 2             # epochs without improvement before reducing
+    min_lr: 1.0e-6
+
+evaluation:
+  threshold: 0.5  # default decision threshold. Step 2.4 tunes it on VAL to meet R1, then freezes it.
+
+logging:
+  level: INFO  # DEBUG for more detail, WARNING for less

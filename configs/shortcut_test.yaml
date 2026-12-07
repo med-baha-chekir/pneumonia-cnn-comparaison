@@ -1,0 +1,26 @@
+extends: final_eval.yaml  # candidates, seeds, frozen thresholds and the val check tolerance come from there
+# ADR-0012 addendum 1: causal test of the compression/size shortcut. Adds keys only. No training.
+# Used by `python -m src.shortcut_test`. Modified images live only in a temporary folder, deleted after the run.
+
+shortcut_test:
+  experiment: pneumonia-eval
+  label: NORMAL                  # only NORMAL images are modified (all errors that matter are NORMAL, F28)
+  conditions:                    # quality: "original" = keep the file's own quantisation tables
+    control:      {split: holdout, quality: original, scale: 1.0}
+    A1_quality75: {split: holdout, quality: 75, scale: 1.0}
+    A2_smaller:   {split: holdout, quality: original, scale: 0.65}
+    A3_both:      {split: holdout, quality: 75, scale: 0.65}
+    B_control:    {split: test, quality: original, scale: 1.0}
+    B_quality95:  {split: test, quality: 95, scale: 1.0}
+  compare:                       # condition -> its control (paired, image by image)
+    A1_quality75: control
+    A2_smaller: control
+    A3_both: control
+    B_quality95: B_control
+  predictions:                   # ADR-0012 addendum 1, written before any run
+    h6_condition: A3_both
+    h6_min_rise: 0.10
+    h7_model: custom_cnn_v2
+    h8_condition: B_quality95
+    h8_min_fall: 0.10
+    min_models: 2

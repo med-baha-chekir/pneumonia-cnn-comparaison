@@ -1,0 +1,6 @@
+# Step 2.2, fix for F5 (aspect-ratio shortcut: PNEUMONIA images wider). ONE change vs the baseline:
+# keep the aspect ratio and pad with black instead of stretching every image to a square.
+extends: ../custom_cnn.yaml
+
+data:
+  resize_mode: pad

@@ -1,0 +1,8 @@
+# ADR-0015 E2 (G3): aug + regularisation against over-confidence (F34).
+extends: densenet121_aug.yaml
+
+model:
+  dropout: 0.5               # head dropout (was 0.3)
+
+training:
+  label_smoothing: 0.1       # targets 0.05 / 0.95 instead of 0 / 1

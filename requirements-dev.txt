@@ -1,0 +1,8 @@
+# Development tools (tests and code style), not needed for training on Colab.
+# Includes the runtime pins, so one install gives a complete dev environment.
+-r requirements.txt
+
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.6    # linter: bugs, unused code, import order, modern syntax
+black==26.10.1  # formatter: one code style, no debates

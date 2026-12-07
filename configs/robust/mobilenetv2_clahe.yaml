@@ -1,0 +1,7 @@
+# ADR-0015 E3 (G4, addendum 2): CLAHE on every split and at prediction time. One change vs mobilenetv2.yaml.
+extends: ../mobilenetv2.yaml
+
+data:
+  clahe:
+    clip_limit: 2.0          # OpenCV standard value, not tuned
+    tiles: [8, 8]            # 8 x 8 tiles on the 224 x 224 image

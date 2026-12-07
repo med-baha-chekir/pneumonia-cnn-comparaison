@@ -1,0 +1,19 @@
+[
+ {
+  "model": "custom_cnn_v2",
+  "total": 1207585,
+  "trainable_fe": 1205665
+ },
+ {
+  "model": "mobilenetv2",
+  "total": 2422081,
+  "trainable_fe": 164097,
+  "trainable_ft": 1827457
+ },
+ {
+  "model": "densenet121",
+  "total": 7168833,
+  "trainable_fe": 131329,
+  "trainable_ft": 2261249
+ }
+]

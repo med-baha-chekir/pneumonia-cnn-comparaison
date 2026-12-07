@@ -1,0 +1,22 @@
+extends: base.yaml
+# Step 2.4a, ADR-0011: final evaluation protocol, written BEFORE any hold-out or test prediction.
+# Adds keys only: base.yaml (and the fingerprints of finished training runs) stays unchanged.
+# Used by `python -m src.final_eval --split holdout` then `--split test`. Inference only, no training.
+
+final_eval:
+  experiment: pneumonia-eval                         # one MLflow run per evaluated split
+  candidates: [custom_cnn_v2, mobilenetv2, densenet121]  # config stems of the official training runs
+  seeds: [42, 43, 44]                                # exactly one official run per seed and candidate
+  min_val_recall: 0.98      # threshold rule: highest t with VALIDATION recall >= this (R1 target + margin)
+  val_check_tolerance: 1.0e-3  # re-predicted val probabilities must match the logged ones (same model, same code)
+  bootstrap:
+    replicates: 2000
+    seed: 2024
+    level: 0.95
+  served_model:             # chosen on HOLD-OUT, before the test is opened (ADR-0011 §4)
+    min_recall_ci_low: 0.95
+    specificity_tie: 0.005
+  targets:                  # brief, Section 2 (R1-R3); unchanged
+    recall: 0.95
+    specificity: 0.70
+    roc_auc: 0.95

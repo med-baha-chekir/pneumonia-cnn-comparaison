@@ -1,0 +1,9 @@
+extends: base.yaml
+# ADR-0015 G1: split of the OFFICIAL TEST set into target-dev (choices) and target-final (used once).
+# Adds keys only: base.yaml and the fingerprints of finished runs stay unchanged.
+# Used by python -m src.data.target_split.
+
+target_split:
+  seed: 2027               # fixed before the split was ever made
+  n_splits: 2              # two halves; fold 0 = target-dev, fold 1 = target-final
+  ratio_tolerance: 0.03    # leakage test: positive share of each half within +/- 3 points of the whole test set

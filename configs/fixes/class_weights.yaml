@@ -1,0 +1,5 @@
+# Step 2.2, fix for F3 (class imbalance ~2.4:1 in train). ONE change vs the baseline: balanced class weights.
+extends: ../custom_cnn.yaml
+
+training:
+  class_weight: balanced

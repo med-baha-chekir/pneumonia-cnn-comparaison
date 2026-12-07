@@ -1,0 +1,20 @@
+# EXPLORATION ONLY, NOT AN OFFICIAL RUN (brief, adjustment 1).
+# A throwaway model on a small subset of the official TRAIN folder, to see the class imbalance.
+# Its results are never reported as model performance. The official baseline is step 2.1.
+extends: base.yaml
+
+model:
+  name: exploration_tiny_cnn
+
+data:
+  image_size: [128, 128]  # smaller than 224: fast, enough to see the imbalance
+
+training:
+  batch_size: 32
+  epochs: 3
+  learning_rate: 0.001
+
+exploration:
+  subset_size: 1000        # images drawn from the official train folder (natural class ratio)
+  holdout_fraction: 0.2    # part of the subset kept aside to evaluate (NOT the test set)
+  threshold: 0.5           # default decision threshold; tuning it is step 2.4

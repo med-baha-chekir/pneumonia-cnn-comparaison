@@ -1,0 +1,34 @@
+[project]
+name = "pneumonia-cnn-comparaison"
+version = "0.1.0"
+description = "Comparative study of CNN models for pneumonia classification from chest X-rays. Educational project, not a medical device."
+requires-python = ">=3.13,<3.14"
+
+[tool.black]
+line-length = 110
+target-version = ["py313"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+extend-exclude = ["data", "artifacts", "mlruns"]
+
+[tool.ruff.lint]
+# E/W style errors, F real bugs (unused/undefined names), I import order,
+# B common bug patterns (bugbear), UP modern Python syntax.
+select = ["E", "W", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.report]
+fail_under = 70        # the tests must exercise at least 70% of src/
+show_missing = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]       # so tests can `import src...` without installing the project
+addopts = "-ra"          # print a short reason for every skipped test

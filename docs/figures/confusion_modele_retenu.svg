@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="316.8pt" viewBox="0 0 720 316.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 316.8 
+L 720 316.8 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 110.32 286.4 
+L 354.06 286.4 
+L 354.06 65.688 
+L 110.32 65.688 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 116.264878 173.35239 
+L 230.406537 173.35239 
+L 230.406537 69.994576 
+L 116.264878 69.994576 
+z
+" clip-path="url(#p653480289c)" style="fill: #d9efe9; stroke: #d9efe9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 235.162439 173.35239 
+L 349.304098 173.35239 
+L 349.304098 69.994576 
+L 235.162439 69.994576 
+z
+" clip-path="url(#p653480289c)" style="fill: #fde3d6; stroke: #fde3d6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 116.264878 281.01678 
+L 230.406537 281.01678 
+L 230.406537 177.658966 
+L 116.264878 177.658966 
+z
+" clip-path="url(#p653480289c)" style="fill: #fde3d6; stroke: #fde3d6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 235.162439 281.01678 
+L 349.304098 281.01678 
+L 349.304098 177.658966 
+L 235.162439 177.658966 
+z
+" clip-path="url(#p653480289c)" style="fill: #d9efe9; stroke: #d9efe9; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m1f76b0fa65" d="M 0 0 
+L 0 3.5 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1f76b0fa65" x="173.335707" y="286.4" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="173.335707" y="302.198281" transform="rotate(-0 173.335707 302.198281)">prédit NORMAL</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m1f76b0fa65" x="292.233268" y="286.4" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="292.233268" y="302.198281" transform="rotate(-0 292.233268 302.198281)">prédit PNEUMONIA</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_3">
+      <defs>
+       <path id="m1d7381f4e8" d="M 0 0 
+L -3.5 0 
+" style="stroke: #666666; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1d7381f4e8" x="110.32" y="121.673483" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="103.32" y="125.852624" transform="rotate(-0 103.32 125.852624)">réel NORMAL</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m1d7381f4e8" x="110.32" y="229.337873" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="103.32" y="233.517014" transform="rotate(-0 103.32 233.517014)">réel PNEUMONIA</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 22px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="173.335707" y="127.744108" transform="rotate(-0 173.335707 127.744108)">68</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="173.335707" y="154.578887" transform="rotate(-0 173.335707 154.578887)">VN</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 22px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="292.233268" y="127.744108" transform="rotate(-0 292.233268 127.744108)">49</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="292.233268" y="154.578887" transform="rotate(-0 292.233268 154.578887)">FP</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 22px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="173.335707" y="235.408498" transform="rotate(-0 173.335707 235.408498)">1</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="173.335707" y="262.243277" transform="rotate(-0 173.335707 262.243277)">FN</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 22px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="292.233268" y="235.408498" transform="rotate(-0 292.233268 235.408498)">189</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="292.233268" y="262.243277" transform="rotate(-0 292.233268 262.243277)">VP</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(110.32 47.370406)">(A) seuil validation</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(110.32 59.688)">seuil 0,7164</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_7">
+    <path d="M 464.38 286.4 
+L 708.12 286.4 
+L 708.12 65.688 
+L 464.38 65.688 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 470.324878 173.35239 
+L 584.466537 173.35239 
+L 584.466537 69.994576 
+L 470.324878 69.994576 
+z
+" clip-path="url(#paecde9a97f)" style="fill: #d9efe9; stroke: #d9efe9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 589.222439 173.35239 
+L 703.364098 173.35239 
+L 703.364098 69.994576 
+L 589.222439 69.994576 
+z
+" clip-path="url(#paecde9a97f)" style="fill: #fde3d6; stroke: #fde3d6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 470.324878 281.01678 
+L 584.466537 281.01678 
+L 584.466537 177.658966 
+L 470.324878 177.658966 
+z
+" clip-path="url(#paecde9a97f)" style="fill: #fde3d6; stroke: #fde3d6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 589.222439 281.01678 
+L 703.364098 281.01678 
+L 703.364098 177.658966 
+L 589.222439 177.658966 
+z
+" clip-path="url(#paecde9a97f)" style="fill: #d9efe9; stroke: #d9efe9; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m1f76b0fa65" x="527.395707" y="286.4" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="527.395707" y="302.198281" transform="rotate(-0 527.395707 302.198281)">prédit NORMAL</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m1f76b0fa65" x="646.293268" y="286.4" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="646.293268" y="302.198281" transform="rotate(-0 646.293268 302.198281)">prédit PNEUMONIA</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m1d7381f4e8" x="464.38" y="121.673483" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="457.38" y="125.852624" transform="rotate(-0 457.38 125.852624)">réel NORMAL</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m1d7381f4e8" x="464.38" y="229.337873" style="fill: #666666; stroke: #666666; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #666666" x="457.38" y="233.517014" transform="rotate(-0 457.38 233.517014)">réel PNEUMONIA</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 22px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="527.395707" y="127.744108" transform="rotate(-0 527.395707 127.744108)">92</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="527.395707" y="154.578887" transform="rotate(-0 527.395707 154.578887)">VN</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 22px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="646.293268" y="127.744108" transform="rotate(-0 646.293268 127.744108)">25</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="646.293268" y="154.578887" transform="rotate(-0 646.293268 154.578887)">FP</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 22px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="527.395707" y="235.408498" transform="rotate(-0 527.395707 235.408498)">3</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="527.395707" y="262.243277" transform="rotate(-0 527.395707 262.243277)">FN</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 22px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #191919" x="646.293268" y="235.408498" transform="rotate(-0 646.293268 235.408498)">187</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #666666" x="646.293268" y="262.243277" transform="rotate(-0 646.293268 262.243277)">VP</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(464.38 47.370406)">(B) seuil recalibré (retenu)</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(464.38 59.688)">seuil 0,9620</text>
+   </g>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="7.2" y="17.533813" transform="rotate(-0 7.2 17.533813)">Modèle retenu (DenseNet121, graine 42) sur target-final</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p653480289c">
+   <rect x="110.32" y="65.688" width="243.74" height="220.712"/>
+  </clipPath>
+  <clipPath id="paecde9a97f">
+   <rect x="464.38" y="65.688" width="243.74" height="220.712"/>
+  </clipPath>
+ </defs>
+</svg>

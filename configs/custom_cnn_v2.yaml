@@ -1,0 +1,7 @@
+# Improved custom CNN candidate (step 2.2): the kept LR schedule + BatchNorm momentum 0.9.
+# Only considered if fixes/bn_momentum passes its pre-registered rule (ADR-0009 addendum 1);
+# otherwise the improved configuration stays fixes/lr_plateau.
+extends: fixes/lr_plateau.yaml
+
+model:
+  bn_momentum: 0.9

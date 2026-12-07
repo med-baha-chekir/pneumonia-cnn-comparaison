@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------
+# Files Git must NEVER save. If it's listed here, `git add` skips it.
+# ---------------------------------------------------------------
+
+# --- Secrets (R11): API keys, tokens. Keep them in .env, never in Git.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+
+# --- Data: downloaded from Kaggle (see README), never in Git. No patient images in Git.
+# data/.gitignore also skips the generated splits.csv; its fingerprint is in data/splits.md5.
+/data/raw/
+/data/interim/
+*.jpeg
+*.jpg
+*.png
+*.zip
+
+# --- Model files and training outputs: they stay local (MLflow journal, artifacts/), not Git.
+# Leading "/" = only at the repo root (so src/models/ code is NOT ignored).
+/models/
+/artifacts/
+/checkpoints/
+*.keras
+*.h5
+*.hdf5
+*.onnx
+*.tflite
+saved_model/
+
+# --- Experiment tracking (local MLflow backup)
+mlruns/
+mlartifacts/
+
+# --- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# --- Tests and tools
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# --- Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

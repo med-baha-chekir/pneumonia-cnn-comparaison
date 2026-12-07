@@ -1,0 +1,6 @@
+# Step 2.2, fix for F21 (val ROC-AUC ~0.5 in the first epochs of every run). ONE change vs the baseline:
+# BatchNorm moving averages follow 10x faster (Keras default 0.99). Rule: ADR-0009 addendum 1.
+extends: ../custom_cnn.yaml
+
+model:
+  bn_momentum: 0.9

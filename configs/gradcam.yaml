@@ -1,0 +1,16 @@
+extends: final_eval.yaml  # candidates, frozen thresholds, val check tolerance, bootstrap settings
+# Step 2.5, ADR-0014: Grad-CAM error analysis. Adds keys only. No training.
+# Used by `python -m src.gradcam`. Overlays are patient images: written only to the local, git-ignored
+# artifacts/gradcam/ folder, never committed or logged.
+
+gradcam:
+  experiment: pneumonia-eval
+  seed: 42                      # declared primary seed (no choice of the best-looking seed)
+  split: test
+  border: 0.10                  # outer band: 10% of each side
+  corner: 0.20                  # four corner squares: 20% of each side
+  centre: 0.50                  # central box: 50% x 50%
+  overlays_per_group: 12        # local only
+  overlay_seed: 2024
+  predictions:                  # ADR-0014, written before any map
+    min_models: 2

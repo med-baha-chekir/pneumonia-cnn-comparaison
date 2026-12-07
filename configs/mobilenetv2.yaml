@@ -1,0 +1,19 @@
+# Transfer learning, group 1 (step 2.3, ADR-0010): MobileNetV2 pretrained on ImageNet.
+# Two stages in one run: feature extraction (base frozen), then fine-tuning (BatchNorm stays frozen).
+# Same split, preprocessing, metrics and seed as the custom CNN; the kept 2.2 fix (LR plateau) is on.
+extends: base.yaml
+
+model:
+  name: mobilenetv2
+  weights: imagenet                 # tests use null: no ImageNet download in CI
+  dense_units: 128                  # head: GAP -> Dropout -> Dense(128, relu) -> Dropout -> Dense(1, sigmoid)
+  dropout: 0.3
+  unfreeze_from: block_13_expand    # stage ft: this layer and later ones learn (last 40 of 158), BN never
+
+training:
+  epochs: 10                        # stage fe: feature extraction, lr = training.learning_rate (1e-3)
+  lr_schedule:
+    type: plateau                   # kept fix of step 2.2 (F20)
+  fine_tune:                        # stage ft, starts from the best fe epoch
+    epochs: 10
+    learning_rate: 1.0e-5           # tiny steps: adapt ImageNet features without wiping them out

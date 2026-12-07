@@ -1,0 +1,19 @@
+# Transfer learning, group 2 (step 2.3, ADR-0010): DenseNet121 pretrained on ImageNet (CheXNet backbone).
+# Two stages in one run: feature extraction (base frozen), then fine-tuning (BatchNorm stays frozen).
+# Same split, preprocessing, metrics and seed as the custom CNN; the kept 2.2 fix (LR plateau) is on.
+extends: base.yaml
+
+model:
+  name: densenet121
+  weights: imagenet                 # tests use null: no ImageNet download in CI
+  dense_units: 128                  # head: GAP -> Dropout -> Dense(128, relu) -> Dropout -> Dense(1, sigmoid)
+  dropout: 0.3
+  unfreeze_from: conv5_block1_0_bn  # stage ft: last dense block (last 116 of 431 layers) learns, BN never
+
+training:
+  epochs: 10                        # stage fe: feature extraction, lr = training.learning_rate (1e-3)
+  lr_schedule:
+    type: plateau                   # kept fix of step 2.2 (F20)
+  fine_tune:                        # stage ft, starts from the best fe epoch
+    epochs: 10
+    learning_rate: 1.0e-5           # tiny steps: adapt ImageNet features without wiping them out
